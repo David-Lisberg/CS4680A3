@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <header>
+    <h1>Journal companion</h1>
+    <p>Write freely, choose how you'd like a response, and get a reflection on what you wrote.</p>
+  </header>
+ 
+  <div class="layout">
+    <form class="panel" id="form" novalidate>
+      <div class="field">
+        <label for="prompt">Journaling prompt <span class="hint">(optional)</span></label>
+        <input type="text" id="prompt" placeholder="What felt unresolved at the end of today?" autocomplete="off">
+      </div>
+ 
+      <div class="field">
+        <label for="entry">Journal entry</label>
+        <textarea id="entry" maxlength="10000" required placeholder="Start writing here..."></textarea>
+        <div class="count"><span id="count">0</span> / 10,000</div>
+      </div>
+ 
+      <div class="field">
+        <span class="legend" id="style-label">Response style</span>
+        <div class="styles" role="radiogroup" aria-labelledby="style-label">
+          <input type="radio" name="style" id="s-supportive" value="supportive">
+          <label for="s-supportive">Supportive</label>
+          <input type="radio" name="style" id="s-explore" value="explore" checked>
+          <label for="s-explore">Explore</label>
+          <input type="radio" name="style" id="s-critical" value="critical">
+          <label for="s-critical">Critical</label>
+        </div>
+        <p id="style-desc" aria-live="polite"></p>
+      </div>
+ 
+      <button type="submit" class="primary" id="submit">Get reflection</button>
+    </form>
+ 
+    <main id="output" aria-live="polite">
+      <div class="panel state">
+        <h2>Your reflection will appear here</h2>
+        <p>Write an entry on the left and choose a style to get started.</p>
+      </div>
+    </main>
+  </div>
+</div>
+ 
+<script src="app.js" defer></script>
+</body>
+</html>
