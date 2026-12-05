@@ -2,19 +2,43 @@ import json
 import os
 from pathlib import Path
  
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from groq import Groq
  
+ROOT = Path(__file__).resolve().parent
 app = Flask(__name__)
  
 MODEL = "openai/gpt-oss-20b"
 VALID_STYLES = {"critical", "explore", "supportive"}
 MAX_ENTRY_CHARS = 10_000
  
-TEMPLATE = Path(__file__).with_name("prompt_template.txt").read_text(encoding="utf-8")
+TEMPLATE = (ROOT / "prompt_template.txt").read_text(encoding="utf-8")
  
-# Reads GROQ_API_KEY from the environment. Never hardcode it.
-client = Groq(api_key=os.environ["GROQ_API_KEY"])
+_client = None
+ 
+ 
+def get_client():
+    """Reads GROQ_API_KEY from the environment. Never hardcode it."""
+    global _client
+    if _client is None:
+        key = os.environ.get("GROQ_API_KEY")
+        if not key:
+            raise RuntimeError("GROQ_API_KEY is not set")
+        _client = Groq(api_key=key)
+    return _client
+ 
+ 
+@app.get("/")
+def index():
+    return send_from_directory(ROOT, "index.html")
+ 
+ 
+@app.get("/<path:filename>")
+def frontend(filename):
+    allowed = {"index.html", "app.js", "styles.css"}
+    if filename not in allowed:
+        return jsonify(error="not found"), 404
+    return send_from_directory(ROOT, filename)
  
  
 @app.post("/api/journal")
@@ -49,7 +73,7 @@ def generate_journal_response():
     )
  
     try:
-        completion = client.chat.completions.create(
+        completion = get_client().chat.completions.create(
             messages=[{"role": "user", "content": prompt}],
             model=MODEL,
             response_format={"type": "json_object"},

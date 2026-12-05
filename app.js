@@ -1,5 +1,5 @@
 // Address of the Flask endpoint. Change this if the server runs elsewhere.
-const API_URL = "http://127.0.0.1:5000/api/journal";
+const API_URL = "/api/journal";
  
 const STYLE_DESCRIPTIONS = {
   supportive: "Warm and validating. Reflects back what you wrote and offers gentle encouragement.",
